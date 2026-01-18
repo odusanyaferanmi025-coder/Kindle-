@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Faith ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 25px;
+  padding: 30px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  position: relative;
+  z-index: 2;
+  animation: fadeIn 1s ease;
+}
+
+h1, h2 { color: #ff4d6d; }
+
+p {
+  color: #444;
+  font-size: 1.1em;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: 0.3s;
+  margin: 10px;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+.no {
+  background: #ddd;
+  position: absolute;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* Spotify button */
+.spotify-btn {
+  display:inline-block;
+  margin:15px 0;
+  padding:12px 20px;
+  background:#1DB954;
+  color:white;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:1.1em;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {transform: scale(1);}
+  50% {transform: scale(1.08);}
+  100% {transform: scale(1);}
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes float {
+  from {transform: translateY(0);}
+  to {transform: translateY(-110vh);}
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.9);}
+  to {opacity: 1; transform: scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>Olomu Faith Kikelomo ❤️</h1>
+
+  <p>
+    I’ve been thinking about you a lot…  
+    About your smile, your presence, and how you make everything feel softer.  
+    So I wanted to ask you something in a special way.
+  </p>
+
+  <div id="popup">
+    <p><strong>Before you answer… 🥹</strong></p>
+    <p>Play this song first please 💕</p>
+
+    <a class="spotify-btn" href="https://open.spotify.com/track/1VUhLrBErkwHoS0vGEfpzm?si=5KQU5yl1TbGVbjXnI6dmaQ" target="_blank">
+      ▶ Play “Dive In” 🎶
+    </a>
+  </div>
+
+  <h2>Will you be my Valentine? 💘</h2>
+
+  <button class="yes" onclick="yesClicked()">Yes 💖</button>
+  <button class="no" id="noBtn" onclick="noClicked()">No 😅</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+
+function yesClicked() {
+  document.getElementById("card").innerHTML = `
+    <h1>You said YES!!! 🥰💘</h1>
+    <p>
+      Thank you for choosing me.  
+      I promise to make you smile, laugh, and feel loved — not just today, but always ❤️
+    </p>
+    <p><strong>Happy Valentine’s Day 💕</strong></p>
+  `;
+}
+
+function noClicked() {
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 60);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+/* Floating hearts */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 500);
+</script>
+
+</body>
+</html>
+Initial commit
